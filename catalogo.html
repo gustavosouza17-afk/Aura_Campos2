@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo | Aura Campos Impressão 3D</title>
+<meta name="description" content="Catálogo de peças personalizadas em impressão 3D da Aura Campos.">
+<meta name="theme-color" content="#0c1018">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1018; --bg2:#141a26; --line:#252e3f;
+  --pla:#f3efe6; --muted:#a3acbd;
+  --fil:#ff7a1a; --blue:#4a5cff;
+  --display:'Bricolage Grotesque',Georgia,serif;
+  --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--pla);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fil);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+header{position:sticky;top:0;z-index:10;background:rgba(12,16,24,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.2rem var(--display);text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--fil)}
+nav{display:flex;gap:1.4rem;align-items:center;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover,nav a.active{color:var(--pla)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--fil);color:#1a0d00;font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:999px;border:0;cursor:pointer;font-family:var(--body);font-size:.95rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+nav .btn{padding:.5rem 1.1rem;font-size:.9rem;color:#1a0d00}
+@media(max-width:640px){nav a:not(.btn):not(.active){display:none}}
+
+.page-head{padding:clamp(3.5rem,8vw,5.5rem) 0 3rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--fil);font-weight:700;margin-bottom:.7rem}
+h1{font:800 clamp(2.8rem,8vw,5.5rem)/.98 var(--display);letter-spacing:-.02em}
+.intro{color:var(--muted);max-width:52ch;margin-top:1.2rem;font-size:1.05rem}
+
+main section{padding:clamp(3rem,7vw,5rem) 0}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter{background:transparent;color:var(--pla);border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1rem;font:700 .9rem var(--body);cursor:pointer}
+.filter.active,.filter:hover{border-color:var(--fil);color:var(--fil)}
+
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.card-photo{aspect-ratio:4/5;overflow:hidden;background:#080b11}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .card-photo img{transform:scale(1.025)}
+.card-info{padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card-info h2{font:800 1.25rem var(--display);line-height:1.15}
+.card-info p{color:var(--muted);font-size:.92rem;flex:1}
+.card-info .btn{margin-top:.3rem}
+.card[hidden]{display:none}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.card:hover .card-photo img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">AURA<span>.</span>CAMPOS</a>
+    <nav>
+      <a href="index.html#catalogo">O que fazemos</a>
+      <a href="index.html#galeria">Trabalhos</a>
+      <a class="active" href="catalogo.html">Catálogo</a>
+      <a class="btn" href="index.html#orcamento">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Catálogo Aura Campos</p>
+      <h1>Encontre sua peça.</h1>
+      <p class="intro">Veja os modelos disponíveis e peça uma versão personalizada pelo WhatsApp.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="filters" aria-label="Filtrar catálogo">
+        <button class="filter active" type="button" data-filter="todos">Todos</button>
+        <button class="filter" type="button" data-filter="decoracao">Decoração</button>
+        <button class="filter" type="button" data-filter="personalizados">Personalizados</button>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Aura Campos · Impressão 3D</span>
+    <span><a href="index.html">Voltar ao site</a></span>
+  </div>
+</footer>
+
+<a class="btn float" href="#" data-wa target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const CONFIG = {
+    whatsapp: "5548991186927",
+    instagram: "auracampos",
+    catalogo: [
+      {categoria:"decoracao", src:"img/catalogo-bandejas-decorativas.png", titulo:"Bandejas Decorativas", desc:"Modelos oval, personalizado, de bolas e Home em impressão 3D."},
+      {categoria:"decoracao", src:"img/nossa-senhora-aparecida.png", titulo:"Porta-objetos Nossa Senhora Aparecida", desc:"Peça decorativa e religiosa em impressão 3D."},
+      {categoria:"decoracao", src:"img/presepio-natalino.png", titulo:"Presépio Natalino 3D", desc:"Decoração completa para o Natal."},
+      {categoria:"personalizados", src:"img/gamer.webp", titulo:"Suporte Gamer 3 em 1", desc:"Suporte personalizado para controles e headset."},
+      {categoria:"personalizados", src:"img/mascote.webp", titulo:"Mascote decorativo", desc:"Mascote impresso em 3D com personalização do tema."},
+      {categoria:"personalizados", src:"img/animais.webp", titulo:"Kit Animais de Poder", desc:"Conjunto decorativo com leão, lobo e águia."},
+      {categoria:"decoracao", src:"img/natal.webp", titulo:"Decoração natalina", desc:"Renas, Papai Noel, urso e árvore de Natal."}
+    ]
+  };
+
+  const wa = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.href = wa("Olá! Vim pelo catálogo da Aura Campos e quero um orçamento.");
+  });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  const grid = document.getElementById("catalog-grid");
+  grid.innerHTML = CONFIG.catalogo.map(item => `
+    <article class="card" data-category="${item.categoria}">
+      <div class="card-photo">
+        <img src="${item.src}" alt="${item.titulo}" loading="lazy">
+      </div>
+      <div class="card-info">
+        <h2>${item.titulo}</h2>
+        <p>${item.desc}</p>
+        <a class="btn" href="${wa(`Olá! Vi no catálogo o produto "${item.titulo}" e quero um orçamento de uma peça assim.`)}" target="_blank" rel="noopener">Pedir uma igual</a>
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(filter => filter.classList.remove("active"));
+      button.classList.add("active");
+      const filter = button.dataset.filter;
+      document.querySelectorAll(".card").forEach(card => {
+        card.hidden = filter !== "todos" && card.dataset.category !== filter;
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
